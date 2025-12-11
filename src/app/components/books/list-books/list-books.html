@@ -1,0 +1,61 @@
+
+<div class="card mb-3">
+    <div class="card-header">Filters</div>
+    <div class="card-body">
+        <div class="mb-2">
+            <input type="text" class="form-control" placeholder="Title"
+                [(ngModel)]="filterTitle" (keyup)="filterBooks()"> 
+        </div>
+        <div>
+            <input type="text" class="form-control" placeholder="ISBN"
+                [(ngModel)]="filterISBN" (keyup)="filterBooks()"> 
+        </div>  
+    </div>    
+</div>
+
+<div *ngIf="isError" class="alert alert-danger">
+    {{ errorMessage }}
+</div>
+<div *ngIf="booksService.newBookAdded" class="alert alert-success">
+    New book added successfuly
+</div>
+<div *ngIf="booksService.bookEdited" class="alert alert-success">
+    Book edited successfuly
+</div>
+<div *ngIf="booksService.bookDeleted" class="alert alert-success">
+    Book deleted successfuly
+</div>
+
+<div class="card-body">
+    <div class="card mb-3" *ngFor="let b of books; let i = index">
+        <div class="card-body">
+            <h5 class="card-title">{{ b.title }}</h5>
+
+            <p class="card-text mb-1">
+                <strong>Pages:</strong> {{ b.pages }}
+            </p>
+
+            <p class="card-text mb-1">
+                <strong>ISBN:</strong> {{ b.isbn }}
+            </p>
+
+            <p class="card-text mb-0">
+                <strong>Authors:</strong>
+            </p>
+
+            <ul class="card-text mb-1">
+                <li *ngFor="let a of b.authors"> {{ a.name + " " + a.surname }} </li>
+            </ul>
+
+            <p class="card-text">
+                {{ b.short_description }}
+            </p>
+
+            <div class="d-flex gap-2" *ngIf="isLoggedIn">
+                <button class="btn btn-primary btn-sm" (click)="editBook(b.id)">Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteBook(b.id)">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
